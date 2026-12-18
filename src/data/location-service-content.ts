@@ -88,6 +88,9 @@ export function getLocationServiceData(service: Service, location: Location): Lo
     } else if (isAcInstallation) {
       p1 = `Replacing an air conditioner in Blackstone requires precise matching to the home's architecture — from early 1900s historic homes with narrow duct chases to 1970s crawlspace ranches. Oversized equipment cycles rapidly without removing humidity, while undersized units run constantly. We perform exact Manual J load calculations to size cooling capacity accurately.`;
       p2 = `We install elevated composite pads, replace deteriorated line set insulation, seal duct plenums with mastic, and pull deep vacuums below 500 microns before charging. Every installation is backed by Virginia Class A mechanical contractor licensing and 10-year manufacturer warranties.`;
+    } else if (service.slug === "furnace-installation" || service.slug === "heating-installation") {
+      p1 = `Upgrading or replacing a furnace in Blackstone requires careful matching to your home's architecture, fuel source, and ductwork. Whether you are comparing a high-efficiency 96%+ AFUE condensing gas furnace, an electric air handler, or a dual-fuel heat pump setup, we perform exact Manual J heat-loss calculations so your new system delivers even warmth without short-cycling.`;
+      p2 = `From our 111 N Main Street shop, our licensed team handles every step of your Blackstone furnace installation: sizing black iron or LP gas lines, installing sealed PVC direct-vent exhaust, fabricating custom sheet metal plenums, and coordinating town/county permits and inspections with upfront written pricing.`;
     } else if (isHeatingOrFurnace) {
       p1 = `Blackstone winters regularly bring nighttime temperatures into the teens. For homes relying on heat pumps with electric backup or dual-fuel systems paired with LP gas furnaces, a stuck reversing valve or failed emergency heat sequencer can cause immediate indoor chill or dramatic electric bill spikes.`;
       p2 = `Our Blackstone shop carries OEM heating sequencers, dual-fuel control boards, igniters, and calibrated combustion analyzers. We diagnose the true electrical or mechanical fault and provide written options before any repair proceeds.`;
@@ -138,7 +141,10 @@ export function getLocationServiceData(service: Service, location: Location): Lo
       p2 = `J&J Mechanical coordinates with your local propane supplier, runs underground polyethylene or black iron lines, and provides documented pressure testing that satisfies Lunenburg County building inspectors.`;
     }
   } else if (locSlug === "amelia-va") {
-    if (isAcRepair || isAcMaintenance || isHeatingOrFurnace) {
+    if (isAcRepair) {
+      p1 = `When your air conditioner stops cooling, makes unusual noises, or struggles to maintain a comfortable temperature, you need a dependable HVAC contractor who can identify the actual problem. J&J Mechanical provides air conditioning repair and diagnostic services for homeowners and businesses in Amelia, Virginia — covering rural homes, farmhouses, manufactured homes, newer construction, and multi-system properties with detached garages or workshops.`;
+      p2 = `Based in Blackstone, our technicians serve Amelia properties through scheduled routes with professional troubleshooting, clear repair options, and upfront written pricing. Whether your AC system is blowing warm air, repeatedly cycling, leaking water, or failing during hot weather, our team identifies the underlying cause before recommending a repair.`;
+    } else if (isAcMaintenance || isHeatingOrFurnace) {
       p1 = `Amelia County is defined by rolling farmland, large rural acreage, and spacious custom homes that frequently utilize multiple separate HVAC systems — such as separate heat pumps for first-floor living areas, second-floor bedrooms, and detached garages or workshops. When a system malfunctions on a multi-unit property, identifying the failing circuit and balancing multi-zone airflow requires systematic technical documentation.`;
       p2 = `J&J Mechanical travels northeast into Amelia County regularly. We record model and serial data, document filter sizes, and perform calibrated diagnostic testing on every separate unit on your property, providing upfront flat-rate pricing with no hidden rural travel surcharges.`;
     } else if (isPlumbing) {

@@ -22,15 +22,48 @@ import { SITE } from "@/data/site";
 import { getLocationServiceData } from "@/data/location-service-content";
 import { img } from "@/lib/images";
 
+const PRIORITY_SEO_META: Record<string, { title: string; description: string }> = {
+  "ac-repair-amelia-va": {
+    title: "AC Repair in Amelia, VA | J&J Mechanical",
+    description:
+      "Need AC repair in Amelia, VA? J&J Mechanical diagnoses air conditioning problems, refrigerant leaks, electrical faults and cooling issues. Call our local team.",
+  },
+  "ac-repair-farmville-va": {
+    title: "AC Repair Farmville VA | 24/7 Emergency Air Conditioner Service | J&J Mechanical",
+    description:
+      "Same-day AC repair in Farmville, VA & Longwood area. High-humidity coil, TXV & compressor diagnostics with upfront pricing & 4.9★ reviews. Call (434) 206-8795.",
+  },
+  "ac-repair-dinwiddie-va": {
+    title: "AC Repair Dinwiddie VA | Same-Day Air Conditioning Service | J&J Mechanical",
+    description:
+      "Reliable AC repair in Dinwiddie, VA. We diagnose builder-grade heat pumps, static pressure & refrigerant leaks with upfront flat-rate pricing. Call (434) 206-8795.",
+  },
+  "furnace-installation-blackstone-va": {
+    title: "Furnace Installation Blackstone VA | 96% AFUE Gas & Electric | J&J Mechanical",
+    description:
+      "New furnace installation & replacement in Blackstone, VA. Manual J sizing, 96%+ AFUE gas & propane furnaces, permits & 10-yr warranties. Call (434) 206-8795.",
+  },
+  "furnace-repair-blackstone-va": {
+    title: "Furnace Repair Blackstone VA | 24/7 Emergency Heating Service | J&J Mechanical",
+    description:
+      "24/7 furnace repair in Blackstone, VA. We fix no-heat, ignition failures, cracked heat exchangers & sequencers with upfront pricing. Call (434) 206-8795.",
+  },
+};
+
 export const Route = createFileRoute("/$slug")({
   head: ({ params }) => {
     const page = parsePageSlug(params.slug);
-    const title = page
-      ? `${page.service.name} in ${page.location.name}, VA | J&J Mechanical`
-      : "Local HVAC & Plumbing | J&J Mechanical";
-    const description = page
-      ? `Expert ${page.service.name.toLowerCase()} in ${page.location.full}. Calibrated mechanical diagnosis, upfront written pricing, and 24/7 response from local Blackstone technicians.`
-      : "Local HVAC, plumbing and gas service across Southside Virginia.";
+    const priorityMeta = PRIORITY_SEO_META[params.slug];
+    const title = priorityMeta
+      ? priorityMeta.title
+      : page
+        ? `${page.service.name} in ${page.location.name}, VA | 24/7 Same-Day Service | J&J Mechanical`
+        : "Local HVAC & Plumbing | J&J Mechanical";
+    const description = priorityMeta
+      ? priorityMeta.description
+      : page
+        ? `Need ${page.service.name.toLowerCase()} in ${page.location.full}? J&J Mechanical offers 24/7 same-day dispatch, upfront written pricing & 4.9★ rated service. Call (434) 206-8795.`
+        : "Local HVAC, plumbing and gas service across Southside Virginia.";
 
     const schema = page
       ? {
@@ -95,9 +128,7 @@ export const Route = createFileRoute("/$slug")({
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: description },
       ],
-      links: [
-        { rel: "canonical", href: canonicalUrl },
-      ],
+      links: [],
       scripts: schema
         ? [
             {

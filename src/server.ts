@@ -46,6 +46,16 @@ function isH3SwallowedErrorBody(body: string): boolean {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const url = new URL(request.url);
+    if (
+      url.hostname === "jjmechanicalservice.com" ||
+      (url.hostname === "www.jjmechanicalservice.com" && url.protocol === "http:")
+    ) {
+      url.protocol = "https:";
+      url.hostname = "www.jjmechanicalservice.com";
+      return Response.redirect(url.toString(), 301);
+    }
+
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

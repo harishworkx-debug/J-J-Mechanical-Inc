@@ -495,7 +495,7 @@ function HomePage() {
               <p className="mt-2 text-sm leading-6 text-ink-foreground/70">
                 Gas and propane furnaces undergo electronic flue gas analysis to measure excess air, stack temperature, and carbon monoxide PPM, plus borescope camera inspections of heat exchangers.
               </p>
-              <div className="mt-4 text-xs font-mono text-copper">Zero CO Spillage Guarantee</div>
+              <div className="mt-4 text-xs font-mono text-copper">CO &amp; Draft Safety Tested</div>
             </div>
 
             <div className="rounded-2xl border border-ink-foreground/15 bg-ink/80 p-6 backdrop-blur-sm">
@@ -646,9 +646,8 @@ function HomePage() {
             {PLANS.map((plan) => (
               <div
                 key={plan.name}
-                className={`relative flex flex-col justify-between rounded-2xl border bg-card p-8 shadow-sm ${
-                  plan.highlight ? "border-copper shadow-[var(--shadow-copper)]" : "border-hairline"
-                }`}
+                className={`relative flex flex-col justify-between rounded-2xl border bg-card p-8 shadow-sm ${plan.highlight ? "border-copper shadow-[var(--shadow-copper)]" : "border-hairline"
+                  }`}
               >
                 {plan.highlight && (
                   <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-copper px-3 py-1 text-[11px] font-bold text-copper-foreground uppercase tracking-wider">

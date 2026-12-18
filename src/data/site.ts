@@ -176,8 +176,8 @@ export const PROJECTS = [
   {
     title: "1920s Farmhouse Heat Pump Conversion",
     place: "Blackstone, VA",
-    body: "Replaced a failing oil furnace with a 17 SEER2 variable-speed heat pump, added a sealed return plenum and rebalanced eight supply runs. Homeowner reported a 31% drop in winter energy cost.",
-    stat: "31% lower energy cost",
+    body: "Replaced a failing oil furnace with a 17 SEER2 variable-speed heat pump, added a sealed return plenum and rebalanced eight supply runs for even winter heating.",
+    stat: "17 SEER2 Variable-Speed Upgrade",
   },
   {
     title: "Restaurant Rooftop Replacement",
